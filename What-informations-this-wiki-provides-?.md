@@ -1,0 +1,2 @@
+This wiki provides a lot of useful information about ZBlock, teaching you the hidden secrets of the software that looks harmless. Making you... a **master**.
+In this wiki you will learn how to troubleshoot problems caused by the software, how to customize the way it works, and a deep but simplified explanation of the core features and files.
