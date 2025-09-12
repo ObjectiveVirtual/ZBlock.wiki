@@ -26,11 +26,23 @@ You can customize your blacklist file so ZBlock can block the domain name YOU wa
 To do so, you will need to locate it inside of ZBlock's files as seen in the previous page, open `C:\Program Files\ObjectiveVirtual\ZBlock\blacklist.json`
 
 1. Open the blacklist using a text editor like Notepad. You won't necessarily need admin privileges for that.
-2. Delete the content (Optional if you want to start from scratch).
+2. Delete the content and make sure you didn't removed the brackets (Optional if you want to start from scratch).
 3. Add a comma to the last line with text, not the brackets.
-4. Add your domain name, for example "youtube.com" (Make sure to put the domain between these "")
+4. Add your domain name, for example "youtube.com" (Make sure to put the domain between these "", your custom domain should be inside the brackets.)
 5. Add a comma (,) to the last added domain if you do want to add a follow up, if not then leave your last added domain without a comma at the end. **[MANDATORY]**
 6. Save changes.
+
+You should see something similar to this:
+
+**Example of custom blacklists:**
+
+```
+[
+  "your.custom.domain",
+  "your.custom.domain.2"
+]
+```
+As you can see here we didn't included the comma before the closing bracket which is **mandatory** to ensure the correct syntax of the `blacklist.json` file.
 
 ## Applying changes to ZBlock
 If you do want to make ZBlock use the blacklist you edited then do the following:
