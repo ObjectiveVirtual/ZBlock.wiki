@@ -3,7 +3,7 @@ Here, you will learn more about the ZBlock Open Source Project. You will be capa
 Instead of just reading this useless welcome page, let's get started now !
 # Installing ZBlock
 ## Get the setup file
-This is pretty easy, just go to the releases page and download it.
+This is pretty easy, just go to the [releases](https://www.github.com/ObjectiveVirtual/ZBlock/releases) page and download it.
 ## Install the certificate
 Before you start the installation of the software you will have to install the certificate of the setup, so your system don't fails at installing the program. For that, go to `Properties > Digital signatures > Select the signature in the table > Details > View Certificate > Install Certificate`
 Now a certificate installation wizard will open, follow the instructions on screen until it asks you where should the certificate be installed, choose the 2nd folder that appears.
@@ -24,8 +24,145 @@ ZBlock, like any other software, has special files that are ensuring it's correc
 * **ZBlock.exe**: This is the core application, if you delete it then, you basically just uninstalled the app and left it's other files there wasting your disk space.
 
 Everything else just ensures that ZBlock is working propely, deleting them may cause weird behaviors of the software.
-# Explaining the GUI (For developers)
+# Customizing Blacklists
+As seen before, you can actually modify Blacklists of ZBlock. But first we need to locate and open ZBlock's blacklists into a text editor (e.g. Notepad):
+1. Locate the hosts file inside of `C:\Program Files\ObjectiveVirtual\ZBlock\blacklist.json`.
+2. Open the content of that file using your favorite text editor (Make sure that it supports .json files)
+
+You might have noticed some text inside of that file:
+```json
+[
+ "www.hotstar.com",
+ "doubleclick.net",
+ "adservice.google.com",
+ "pagead2.googlesyndication.com",
+ "googleads.g.doubleclick.net",
+ "pubads.g.doubleclick.net",
+ "ads.yahoo.com",
+ "adserver.adtechus.com",
+ "ads.mopub.com",
+ "admob.com",
+ "criteo.com",
+ "amazon-adsystem.com",
+ "taboola.com",
+ "outbrain.com",
+ "scorecardresearch.com",
+ "quantserve.com",
+ "ads.pubmatic.com",
+ "yieldmanager.com",
+ "openx.net",
+ "rubiconproject.com",
+ "adnxs.com",
+ "casalemedia.com",
+ "appnexus.com",
+ "mathtag.com",
+ "bluekai.com",
+ "serving-sys.com",
+ "adsrvr.org",
+ "specificclick.net",
+ "adbrite.com",
+ "adroll.com",
+ "yieldads.com",
+ "adsonar.com",
+ "tribalfusion.com",
+ "valueclick.com",
+ "burstnet.com",
+ "atdmt.com",
+ "advertising.com",
+ "adcentriconline.com",
+ "adknowledge.com",
+ "2mdn.net",
+ "googlesyndication.com",
+ "googleadservices.com",
+ "ads.linkedin.com",
+ "static.ads-twitter.com",
+ "pixel.redditmedia.com",
+ "ads.pinterest.com",
+ "ads.snapchat.com",
+ "ads.tiktok.com",
+ "connect.facebook.net",
+ "graph.facebook.com",
+ "api.instagram.com",
+ "apis.google.com",
+ "ssl.gstatic.com",
+ "www.googletagservices.com",
+ "securepubads.g.doubleclick.net",
+ "tpc.googlesyndication.com",
+ "cm.g.doubleclick.net",
+ "partner.googleadservices.com",
+ "r.msn.com",
+ "ads1.msn.com",
+ "a.ads1.msn.com",
+ "flex.msn.com",
+ "ads.bingads.com",
+ "bat.bing.com",
+ "static.criteo.net",
+ "pubmatic.com",
+ "cdn.adnxs.com",
+ "ib.adnxs.com",
+ "ads.yahooapis.com",
+ "yads.yahoo.com",
+ "ads.aol.com",
+ "adtech.yahooinc.com",
+ "adserver.adtech.de",
+ "aax.amazon-adsystem.com",
+ "c.amazon-adsystem.com",
+ "tags.taboola.com",
+ "trc.taboola.com",
+ "widgets.outbrain.com",
+ "static.outbrain.com",
+ "b.scorecardresearch.com",
+ "sb.scorecardresearch.com",
+ "pixel.quantserve.com",
+ "adserver.adtechus.com",
+ "ads.pubmatic.com",
+ "ox-d.com",
+ "rtb.openx.net",
+ "ads.rubiconproject.com",
+ "optimized-by.rubiconproject.com",
+ "ib.adnxs.com",
+ "ads.appnexus.com",
+ "secure.adnxs.com",
+ "tags.bluekai.com",
+ "ad.360yield.com",
+ "ads.specificclick.net",
+ "adserver.adbrite.com",
+ "s.adroll.com",
+ "ads.yieldads.com",
+ "ads.adsonar.com",
+ "ads.tribalfusion.com",
+ "ads.valueclick.com",
+ "ads.burstnet.com",
+ "view.atdmt.com",
+ "ads.advertising.com",
+ "ads.adcentriconline.com",
+ "ads.adknowledge.com",
+ "ad.2mdn.net",
+ "ads.spotify.com",
+ "ad-assets.futurecdn.net",
+ "ck.getcookiestxt.com"
+]
+```
+This is the content that normally comes with ZBlock on a fresh install like this one. Let's say we want to restrict access to `https://www.facebook.com`. For this we will need to add it at the end of the file just between the closing bracket and the last listed domain (`ck.getcookiestxt.com` in our case):
+1. Add a comma to the last listed domain (`ck.getcookiestxt.com`).
+2. Add `www.facebook.com` after adding the comma to `ck.getcookiestxt.com`. (Make sure it is between quotation marks and doesn't have a comma at the end).
+3. Save the changes & close your editor.
+4. Now clear the hosts file if you started ZBlock previously.
+5. Restart ZBlock and you'll see the effects.
+
+If you want to practice this further, I recommend trying to make a blacklist from scratch to configure your system to block websites you won't want to have access to (e.g. Social Media) and ADs/Trackers.
+# Introduction to ZBlock's source code (For developers)
 In order to help you contribute or make your own software out of ZBlock's source code, we are going to explain to you **EVERYTHING** inside of the code. This will save you a lot of time and make things easier for you. Especially if you're new to this.
+# Clearing Hosts file
+ZBlock can sometimes come with bugs making clearing the hosts file from the software unsuccessful even if it says the changes have been made. For that you will have to clear them manually. A perfect exercice to make you understand how ZBlock configures your computer to block these ads.
+
+Follow these steps :
+1. Locate your hosts file in `C:\Windows\System32\drivers\etc`.
+2. A file without extension called `hosts` appears. Open it using your notepad with admin permissions.
+3. You will see a lot of text in it, select everything except for the ones with a hashtag (#).
+4. Save the changes and restart your PC.
+
+Now, your hosts are cleared 100% successfully !
 # GUI (Graphical user interface) zone
 This is the GUI of ZBlock:
 ```python
